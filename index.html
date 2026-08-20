@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DigitalCert Cloud | Cloud-Based Digital Certificate Verification System</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dancing+Script:wght@700&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome 6 Icons CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <!-- CSS Stylesheets -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Inline Failsafe CSS for Guaranteed Local & Offline Rendering -->
+    <style>
+    :root {
+        --bg-primary: #0F172A;
+        --bg-secondary: #1E293B;
+        --bg-tertiary: #334155;
+        --bg-glass: rgba(30, 41, 59, 0.7);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --text-primary: #F8FAFC;
+        --text-secondary: #94A3B8;
+        --text-muted: #64748B;
+        --accent-blue: #0066FF;
+        --accent-cyan: #00F0FF;
+        --accent-purple: #7000FF;
+        --accent-gradient: linear-gradient(135deg, #0066FF 0%, #7000FF 50%, #00F0FF 100%);
+        --card-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        --status-verified: #10B981;
+        --status-pending: #F59E0B;
+        --status-revoked: #EF4444;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+        --shadow-glow: 0 0 25px rgba(0, 102, 255, 0.3);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --radius-full: 9999px;
+    }
+    [data-theme="light"] {
+        --bg-primary: #F8FAFC;
+        --bg-secondary: #FFFFFF;
+        --bg-tertiary: #E2E8F0;
+        --bg-glass: rgba(255, 255, 255, 0.8);
+        --border-color: rgba(0, 0, 0, 0.08);
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #94A3B8;
+        --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--accent-blue); text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 80px 0; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+    .code-font { font-family: 'Fira Code', monospace; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all 0.25s ease; border: 1px solid transparent; text-decoration: none; }
+    .btn-primary { background: var(--accent-gradient); color: #FFFFFF; box-shadow: var(--shadow-glow); }
+    .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-outline { background: transparent; border: 1px solid var(--accent-blue); color: var(--accent-blue); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--bg-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); padding: 16px 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); font-weight: 500; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .hero-section { padding: 100px 0 80px; background: radial-gradient(circle at 70% 30%, rgba(0, 102, 255, 0.12) 0%, transparent 60%); }
+    .hero-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 8px; padding: 6px 16px; background: rgba(0, 102, 255, 0.1); border: 1px solid rgba(0, 240, 255, 0.3); border-radius: var(--radius-full); color: var(--accent-cyan); font-size: 13px; font-weight: 600; margin-bottom: 20px; }
+    .hero-title { font-size: 48px; font-weight: 800; line-height: 1.15; margin-bottom: 20px; color: var(--text-primary); }
+    .hero-subtitle { font-size: 18px; color: var(--text-secondary); margin-bottom: 32px; }
+    .hero-buttons { display: flex; gap: 16px; margin-bottom: 40px; }
+    .hero-visual-card { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 30px; box-shadow: var(--shadow-lg); }
+    .hero-cert-content { border: 1px dashed var(--accent-blue); border-radius: var(--radius-md); padding: 20px; text-align: center; background: rgba(0, 0, 0, 0.1); }
+    .stats-section { background: var(--bg-secondary); border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 40px 0; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .stat-box { text-align: center; }
+    .stat-number { font-size: 38px; font-weight: 800; color: var(--accent-cyan); }
+    .cards-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; }
+    .tech-card { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 28px; }
+    .architecture-diagram-container { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; margin-top: 40px; }
+    .diagram-flow { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .diagram-node { background: var(--bg-primary); border: 1px solid var(--accent-blue); border-radius: var(--radius-md); padding: 20px; text-align: center; flex: 1; }
+    .sandbox-input { width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 14px; border-radius: var(--radius-md); font-size: 15px; margin-bottom: 16px; }
+    .sandbox-hash-output { background: rgba(0, 0, 0, 0.4); border: 1px solid var(--accent-cyan); border-radius: var(--radius-md); padding: 16px; color: var(--accent-cyan); font-size: 14px; word-break: break-all; }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .step-card { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; position: relative; }
+    .step-num { font-size: 32px; font-weight: 800; color: rgba(0, 240, 255, 0.2); position: absolute; top: 16px; right: 20px; }
+    .verify-hero-box { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+    .verify-input-group { display: flex; gap: 12px; margin-bottom: 20px; }
+    .verify-input-group input { flex: 1; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 16px 20px; font-size: 16px; border-radius: var(--radius-md); }
+    .result-card { background: var(--card-gradient); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); }
+    .verified-card { border-top: 5px solid var(--status-verified); }
+    .revoked-card { border-top: 5px solid var(--status-revoked); }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; }
+    .status-verified { background: rgba(16, 185, 129, 0.15); color: var(--status-verified); }
+    .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--status-pending); }
+    .status-revoked { background: rgba(239, 68, 68, 0.15); color: var(--status-revoked); }
+    .digital-certificate-paper { background: #FFFFFF; color: #0F172A; padding: 40px; border-radius: 12px; }
+    .cert-border-outer { border: 6px double #1E293B; padding: 8px; }
+    .cert-border-inner { border: 2px solid #0066FF; padding: 30px; text-align: center; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-container { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 100%; max-width: 800px; padding: 30px; }
+    .footer { background: #090D16; border-top: 1px solid var(--border-color); padding: 60px 0 30px; color: var(--text-secondary); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 40px; }
+    @media (max-width: 1024px) { .hero-grid, .charts-grid, .dashboard-layout { grid-template-columns: 1fr; } .cards-grid, .dashboard-metrics-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 768px) { .cards-grid, .stats-grid, .dashboard-metrics-grid { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-cloud-bolt"></i>
+                <span>DigitalCert<span style="color: var(--accent-cyan);">.Cloud</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html" class="active"><i class="fas fa-house"></i> Home</a></li>
+                <li><a href="verify.html"><i class="fas fa-check-double"></i> Verify Certificate</a></li>
+                <li><a href="issue.html"><i class="fas fa-award"></i> Issue Certificate</a></li>
+                <li><a href="certificates.html"><i class="fas fa-folder-open"></i> Certificates</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="#about"><i class="fas fa-circle-info"></i> About</a></li>
+                <li><a href="#contact"><i class="fas fa-envelope"></i> Contact</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <button class="btn btn-outline btn-sm" onclick="openModal('login-modal')">
+                    <i class="fas fa-right-to-bracket"></i> Login
+                </button>
+                <button class="btn btn-primary btn-sm" onclick="openModal('signup-modal')">
+                    <i class="fas fa-user-plus"></i> Sign Up
+                </button>
+                <button class="mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-shield-halved"></i> Cloud Security & Digital Verification SaaS
+                    </div>
+                    <h1 class="hero-title">Verify Certificates. Trust Achievements. Instantly.</h1>
+                    <p class="hero-subtitle">
+                        A secure cloud-based digital certificate verification platform that makes issuing, storing, and validating certificates fast, reliable, and tamper-resistant.
+                    </p>
+
+                    <div class="hero-buttons">
+                        <a href="verify.html" class="btn btn-primary">
+                            <i class="fas fa-check-double"></i> Verify Certificate
+                        </a>
+                        <a href="issue.html" class="btn btn-secondary">
+                            <i class="fas fa-plus"></i> Issue Certificate
+                        </a>
+                    </div>
+
+                    <div class="hero-trust-indicators">
+                        <div class="trust-item"><i class="fas fa-circle-check"></i> Secure Cloud Storage</div>
+                        <div class="trust-item"><i class="fas fa-circle-check"></i> Instant Verification</div>
+                        <div class="trust-item"><i class="fas fa-circle-check"></i> QR-Based Scanning</div>
+                        <div class="trust-item"><i class="fas fa-circle-check"></i> SHA-256 Tamper Detection</div>
+                    </div>
+                </div>
+
+                <!-- Hero Graphic Visual Card -->
+                <div class="hero-visual-card">
+                    <div class="hero-card-header">
+                        <span class="cloud-node-badge"><i class="fas fa-cloud"></i> AWS S3 Cloud Synchronized</span>
+                        <span style="font-size: 12px; color: var(--accent-cyan);"><i class="fas fa-lock"></i> Encrypted</span>
+                    </div>
+
+                    <div class="hero-cert-content">
+                        <i class="fas fa-award fa-3x" style="color: var(--accent-cyan); margin-bottom: 12px;"></i>
+                        <h4 style="font-size: 18px; margin-bottom: 4px;">CERTIFICATE OF ACHIEVEMENT</h4>
+                        <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 12px;">Presented to</p>
+                        <h3 style="font-size: 22px; color: var(--accent-blue); font-weight: 800; margin-bottom: 8px;">VIGNESH M</h3>
+                        <p style="font-size: 14px; font-weight: 600;">Cloud Computing Fundamentals</p>
+                        <span class="code-font" style="display: block; margin: 12px 0; font-size: 12px; color: var(--text-muted);">CERT-2026-001245</span>
+                        <div class="status-badge status-verified" style="margin-top: 8px;">
+                            <i class="fas fa-check-circle"></i> Authenticated & Active
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-number">25,000+</div>
+                    <div class="stat-label">Certificates Issued</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">18,500+</div>
+                    <div class="stat-label">Instant Verifications</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">150+</div>
+                    <div class="stat-label">Educational & Enterprise Partners</div>
+                </div>
+                <div class="stat-box">
+                    <div class="stat-number">99.9%</div>
+                    <div class="stat-label">Cloud Availability SLA</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="section-padding" style="background: var(--bg-primary);">
+        <div class="container text-center">
+            <div class="section-header">
+                <h2>How It Works</h2>
+                <p>Four seamless steps for secure end-to-end digital certificate management.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-num">01</span>
+                    <i class="fas fa-award fa-2x" style="color: var(--accent-cyan); margin-bottom: 16px;"></i>
+                    <h3>1. Issue</h3>
+                    <p class="text-secondary" style="font-size: 14px; margin-top: 8px;">Authorized institution creates & issues a cryptographically signed digital certificate.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">02</span>
+                    <i class="fas fa-cloud-arrow-up fa-2x" style="color: var(--accent-blue); margin-bottom: 16px;"></i>
+                    <h3>2. Store</h3>
+                    <p class="text-secondary" style="font-size: 14px; margin-top: 8px;">Certificate metadata and document hashes are stored in secure cloud database storage.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">03</span>
+                    <i class="fas fa-qrcode fa-2x" style="color: var(--accent-purple); margin-bottom: 16px;"></i>
+                    <h3>3. Share</h3>
+                    <p class="text-secondary" style="font-size: 14px; margin-top: 8px;">Recipient receives dynamic QR code and unique Certificate ID for portfolios & resumes.</p>
+                </div>
+                <div class="step-card">
+                    <span class="step-num">04</span>
+                    <i class="fas fa-shield-check fa-2x" style="color: var(--status-verified); margin-bottom: 16px;"></i>
+                    <h3>4. Verify</h3>
+                    <p class="text-secondary" style="font-size: 14px; margin-top: 8px;">Recruiters and verifiers instantly validate authenticity online via ID or QR scan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cloud Computing Showcase -->
+    <section class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Powered by Cloud Technology</h2>
+                <p>Architected for high availability, enterprise security, and global scalability.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-cloud-arrow-up"></i></div>
+                    <h3>Cloud Storage</h3>
+                    <p>Securely store certificate documents and metadata in distributed cloud object storage with 99.999999999% durability.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-database"></i></div>
+                    <h3>Cloud Database</h3>
+                    <p>High-speed NoSQL metadata store delivering sub-millisecond response times for global verification requests.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-user-shield"></i></div>
+                    <h3>Cloud Authentication</h3>
+                    <p>Role-based access control (RBAC) and OAuth 2.0 ensuring only verified authorities can issue or revoke credentials.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-network-wired"></i></div>
+                    <h3>Cloud Scalability</h3>
+                    <p>Auto-scaling serverless API clusters capable of handling millions of simultaneous student verification lookups.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Global Availability</h3>
+                    <p>Edge CDN caching for fast verification anywhere in the world with zero downtime.</p>
+                </div>
+                <div class="tech-card">
+                    <div class="tech-card-icon"><i class="fas fa-lock"></i></div>
+                    <h3>Data Encryption</h3>
+                    <p>AES-256 encryption at rest and TLS 1.3 in transit protecting sensitive recipient privacy.</p>
+                </div>
+            </div>
+
+            <!-- Animated Cloud Architecture Diagram -->
+            <div class="architecture-diagram-container">
+                <h3 class="text-center" style="margin-bottom: 24px; font-size: 20px;"><i class="fas fa-diagram-project"></i> Cloud System Architecture Diagram</h3>
+                <div class="diagram-flow">
+                    <div class="diagram-node">
+                        <i class="fas fa-user"></i>
+                        <h4>User / Recruiter</h4>
+                    </div>
+                    <i class="fas fa-arrow-right diagram-arrow"></i>
+                    <div class="diagram-node">
+                        <i class="fas fa-laptop-code"></i>
+                        <h4>Web Application</h4>
+                    </div>
+                    <i class="fas fa-arrow-right diagram-arrow"></i>
+                    <div class="diagram-node">
+                        <i class="fas fa-server"></i>
+                        <h4>Cloud REST API</h4>
+                    </div>
+                    <i class="fas fa-arrow-right diagram-arrow"></i>
+                    <div class="diagram-node">
+                        <i class="fas fa-key"></i>
+                        <h4>Auth & RBAC</h4>
+                    </div>
+                    <i class="fas fa-arrow-right diagram-arrow"></i>
+                    <div class="diagram-node">
+                        <i class="fas fa-database"></i>
+                        <h4>Cloud DB & Storage</h4>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cryptographic SHA-256 Hashing Integrity Interactive Sandbox -->
+    <section class="section-padding" style="background: var(--bg-primary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Digital Certificate Hashing Integrity</h2>
+                <p>Test how cryptographic SHA-256 hashing detects even 1-character certificate tampering instantly.</p>
+            </div>
+
+            <div class="hash-sandbox-card">
+                <h3 style="margin-bottom: 12px; font-size: 20px; color: var(--accent-cyan);">
+                    <i class="fas fa-vial"></i> Interactive Tamper-Detection Sandbox
+                </h3>
+                <p class="text-secondary" style="font-size: 14px; margin-bottom: 20px;">
+                    Edit the sample certificate payload below to watch the SHA-256 cryptographic digest change in real time:
+                </p>
+
+                <textarea id="sandbox-text-input" class="sandbox-input" rows="3">CERT-2026-001245|VIGNESH M|Cloud Computing Fundamentals|ABC Institute of Technology|2026-01-15</textarea>
+
+                <div class="sandbox-hash-output">
+                    <span class="detail-label" style="color: var(--accent-cyan);">LIVE COMPUTED SHA-256 HASH:</span>
+                    <div id="sandbox-hash-display" class="code-font" style="font-weight: bold; margin-top: 6px;">Computing...</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Why Digital Certificate Verification?</h2>
+                <p>Solving traditional document verification challenges with cloud infrastructure.</p>
+            </div>
+
+            <div class="cards-grid">
+                <div class="tech-card">
+                    <h3 style="color: var(--status-revoked);"><i class="fas fa-triangle-exclamation"></i> The Problem</h3>
+                    <ul style="list-style: none; margin-top: 12px; color: var(--text-secondary); font-size: 14px; line-height: 1.8;">
+                        <li>❌ Paper certificates easily forged or modified</li>
+                        <li>❌ Manual background checks take weeks</li>
+                        <li>❌ Lost physical certificates are hard to replace</li>
+                        <li>❌ High operational cost for institutions</li>
+                    </ul>
+                </div>
+                <div class="tech-card" style="grid-column: span 2;">
+                    <h3 style="color: var(--status-verified);"><i class="fas fa-circle-check"></i> The Cloud Solution</h3>
+                    <p style="color: var(--text-secondary); font-size: 14px; margin-top: 12px; line-height: 1.8;">
+                        DigitalCert Cloud introduces immutable cryptographic hashing combined with real-time cloud lookup. Authorized universities issue certificates directly into cloud storage with assigned QR codes. Verification takes <strong>under 1 second</strong> from any device anywhere in the world.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="section-padding" style="background: var(--bg-primary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Frequently Asked Questions</h2>
+                <p>Everything you need to know about our cloud verification platform.</p>
+            </div>
+
+            <div class="faq-accordion">
+                <div class="faq-item">
+                    <div class="faq-question">What is a digital certificate verification system? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">It is an online platform that stores authentic credentials in cloud databases and allows recruiters to verify certificate authenticity instantly using a Certificate ID or QR Code.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How does QR code verification work? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Each issued certificate includes a unique QR code containing an encoded verification URL. Scanning it opens the live cloud record directly on any smartphone camera.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">Can a certificate be revoked if issued by mistake? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">Yes, authorized institution administrators can mark a certificate as "Revoked" in the dashboard. Any subsequent verification attempt will clearly display the revocation warning and reason.</div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-question">How does SHA-256 guarantee data integrity? <i class="fas fa-chevron-down"></i></div>
+                    <div class="faq-answer">SHA-256 generates a unique 64-character hash from the certificate payload. If any text on the certificate is tampered with, the hash changes completely and validation fails.</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="section-padding" style="background: var(--bg-secondary);">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Get in Touch</h2>
+                <p>Have questions about implementing DigitalCert Cloud for your institution?</p>
+            </div>
+
+            <div class="cards-grid" style="grid-template-columns: 1fr 2fr;">
+                <div class="tech-card">
+                    <h3>Contact Information</h3>
+                    <p style="margin: 16px 0; font-size: 14px;"><i class="fas fa-envelope" style="color: var(--accent-cyan);"></i> support@digitalcert.cloud</p>
+                    <p style="margin-bottom: 16px; font-size: 14px;"><i class="fas fa-phone" style="color: var(--accent-cyan);"></i> +1 (800) 555-CLOUD</p>
+                    <p style="font-size: 14px;"><i class="fas fa-location-dot" style="color: var(--accent-cyan);"></i> Cloud Architecture Lab, Tech Campus</p>
+                </div>
+
+                <div class="tech-card">
+                    <form onsubmit="event.preventDefault(); showToast('Message Sent', 'Thank you for reaching out! We will contact you shortly.', 'success'); this.reset();">
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px;">
+                            <input type="text" placeholder="Your Name" class="sandbox-input" required>
+                            <input type="email" placeholder="Your Email" class="sandbox-input" required>
+                        </div>
+                        <input type="text" placeholder="Organization / University" class="sandbox-input" required style="margin-bottom: 16px;">
+                        <textarea placeholder="Your Message" class="sandbox-input" rows="4" required style="margin-bottom: 16px;"></textarea>
+                        <button type="submit" class="btn btn-primary"><i class="fas fa-paper-plane"></i> Send Message</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="index.html" class="nav-logo">
+                        <i class="fas fa-cloud-bolt"></i>
+                        <span>DigitalCert<span style="color: var(--accent-cyan);">.Cloud</span></span>
+                    </a>
+                    <p>Empowering educational institutions and enterprises with cloud-based digital credential verification.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="verify.html">Verify Certificate</a></li>
+                        <li><a href="issue.html">Issue Certificate</a></li>
+                        <li><a href="certificates.html">Certificate Directory</a></li>
+                        <li><a href="dashboard.html">Cloud Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#about">Documentation</a></li>
+                        <li><a href="#faq">Security SLA</a></li>
+                        <li><a href="profile.html">Organization Portal</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Connect</h4>
+                    <div style="display: flex; gap: 12px; margin-top: 12px; font-size: 18px;">
+                        <a href="#"><i class="fab fa-github"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 DigitalCert Cloud. All rights reserved. Cloud Computing Mini-Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div class="modal-overlay" id="login-modal">
+        <div class="modal-container" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-right-to-bracket" style="color: var(--accent-cyan);"></i> Login to DigitalCert</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="login-form">
+                <div style="margin-bottom: 16px;">
+                    <label class="detail-label" style="margin-bottom: 6px;">Email Address</label>
+                    <input type="email" id="login-email" class="sandbox-input" placeholder="admin@university.edu" required>
+                </div>
+                <div style="margin-bottom: 24px;">
+                    <label class="detail-label" style="margin-bottom: 6px;">Password</label>
+                    <input type="password" class="sandbox-input" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Sign In</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Signup Modal -->
+    <div class="modal-overlay" id="signup-modal">
+        <div class="modal-container" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-user-plus" style="color: var(--accent-cyan);"></i> Create Organization Account</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <form id="signup-form">
+                <div style="margin-bottom: 14px;">
+                    <label class="detail-label" style="margin-bottom: 4px;">Full Name</label>
+                    <input type="text" id="signup-name" class="sandbox-input" placeholder="Dr. Jane Doe" required>
+                </div>
+                <div style="margin-bottom: 14px;">
+                    <label class="detail-label" style="margin-bottom: 4px;">Email Address</label>
+                    <input type="email" id="signup-email" class="sandbox-input" placeholder="j.doe@institution.edu" required>
+                </div>
+                <div style="margin-bottom: 20px;">
+                    <label class="detail-label" style="margin-bottom: 4px;">Organization Name</label>
+                    <input type="text" id="signup-org" class="sandbox-input" placeholder="ABC Institute of Technology" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Create Account</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Certificate View Modal -->
+    <div class="modal-overlay" id="certificate-view-modal">
+        <div class="modal-container" style="max-width: 850px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-certificate" style="color: var(--accent-cyan);"></i> Digital Certificate Preview</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="certificate-modal-body">
+                <!-- Certificate Paper rendered dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Files -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/verification.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/auth.js"></script>
+    
+    <!-- Inline JS for Live Hashing Sandbox -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const sandboxInput = document.getElementById('sandbox-text-input');
+            const sandboxHash = document.getElementById('sandbox-hash-display');
+
+            async function updateHash() {
+                if (sandboxInput && sandboxHash) {
+                    const hash = await computeSHA256(sandboxInput.value);
+                    sandboxHash.textContent = hash;
+                }
+            }
+
+            if (sandboxInput) {
+                sandboxInput.addEventListener('input', updateHash);
+                updateHash();
+            }
+        });
+    </script>
+</body>
+</html>

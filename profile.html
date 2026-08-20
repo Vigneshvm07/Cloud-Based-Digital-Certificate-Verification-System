@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organization Profile & Audit Logs | DigitalCert Cloud</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dancing+Script:wght@700&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Inline Failsafe CSS for Guaranteed Local & Offline Rendering -->
+    <style>
+    :root {
+        --bg-primary: #0F172A;
+        --bg-secondary: #1E293B;
+        --bg-tertiary: #334155;
+        --bg-glass: rgba(30, 41, 59, 0.7);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --text-primary: #F8FAFC;
+        --text-secondary: #94A3B8;
+        --text-muted: #64748B;
+        --accent-blue: #0066FF;
+        --accent-cyan: #00F0FF;
+        --accent-purple: #7000FF;
+        --accent-gradient: linear-gradient(135deg, #0066FF 0%, #7000FF 50%, #00F0FF 100%);
+        --card-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        --status-verified: #10B981;
+        --status-pending: #F59E0B;
+        --status-revoked: #EF4444;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+        --shadow-glow: 0 0 25px rgba(0, 102, 255, 0.3);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --radius-full: 9999px;
+    }
+    [data-theme="light"] {
+        --bg-primary: #F8FAFC;
+        --bg-secondary: #FFFFFF;
+        --bg-tertiary: #E2E8F0;
+        --bg-glass: rgba(255, 255, 255, 0.8);
+        --border-color: rgba(0, 0, 0, 0.08);
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #94A3B8;
+        --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--accent-blue); text-decoration: none; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; border: 1px solid transparent; text-decoration: none; }
+    .btn-primary { background: var(--accent-gradient); color: #FFFFFF; box-shadow: var(--shadow-glow); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--bg-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); padding: 16px 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); font-weight: 500; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-cyan); }
+    .dashboard-layout { display: grid; grid-template-columns: 260px 1fr; min-height: calc(100vh - 73px); }
+    .dashboard-sidebar { background: var(--bg-secondary); border-right: 1px solid var(--border-color); padding: 30px 16px; }
+    .sidebar-menu { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .sidebar-menu a { display: flex; align-items: center; gap: 12px; padding: 12px 16px; color: var(--text-secondary); font-size: 15px; font-weight: 500; border-radius: var(--radius-md); }
+    .sidebar-menu a.active, .sidebar-menu a:hover { background: rgba(0, 102, 255, 0.12); color: var(--accent-cyan); }
+    .dashboard-main { padding: 40px; background: var(--bg-primary); }
+    .sandbox-input, select.sandbox-input, textarea.sandbox-input { width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 14px; border-radius: var(--radius-md); font-size: 15px; margin-bottom: 16px; }
+    .detail-label { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .table-card { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-md); padding: 24px; }
+    .table-responsive { overflow-x: auto; }
+    .custom-table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+    .custom-table th, .custom-table td { padding: 14px 16px; border-bottom: 1px solid var(--border-color); }
+    .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: var(--radius-full); font-size: 12px; font-weight: 700; }
+    .status-verified { background: rgba(16, 185, 129, 0.15); color: var(--status-verified); }
+    .status-pending { background: rgba(245, 158, 11, 0.15); color: var(--status-pending); }
+    .status-revoked { background: rgba(239, 68, 68, 0.15); color: var(--status-revoked); }
+    .code-font { font-family: 'Fira Code', monospace; }
+    @media (max-width: 1024px) { .dashboard-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-cloud-bolt"></i>
+                <span>DigitalCert<span style="color: var(--accent-cyan);">.Cloud</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-house"></i> Home</a></li>
+                <li><a href="verify.html"><i class="fas fa-check-double"></i> Verify Certificate</a></li>
+                <li><a href="issue.html"><i class="fas fa-award"></i> Issue Certificate</a></li>
+                <li><a href="certificates.html"><i class="fas fa-folder-open"></i> Certificates</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                <div id="auth-nav-buttons">
+                    <button class="btn btn-outline btn-sm" onclick="openModal('login-modal')">Login</button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Profile & Logs Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar Navigation -->
+        <aside class="dashboard-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Overview</a></li>
+                <li><a href="certificates.html"><i class="fas fa-folder-open"></i> My Certificates</a></li>
+                <li><a href="issue.html"><i class="fas fa-plus"></i> Issue Certificate</a></li>
+                <li><a href="verify.html"><i class="fas fa-magnifying-glass"></i> Verify Certificate</a></li>
+                <li><a href="#audit-logs" class="active"><i class="fas fa-shield-halved"></i> Verification Logs</a></li>
+                <li><a href="#org-settings"><i class="fas fa-building-columns"></i> Organization Profile</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <div class="dashboard-header">
+                <div class="dashboard-title">
+                    <h1>Organization Portal & Audit Logs</h1>
+                    <p>Manage institution profile, certificate authority metadata, and security audit logs.</p>
+                </div>
+            </div>
+
+            <!-- Organization Profile Form -->
+            <div id="org-settings" class="table-card" style="margin-bottom: 32px;">
+                <h3 style="margin-bottom: 20px;"><i class="fas fa-building-columns" style="color: var(--accent-cyan);"></i> Organization Authority Settings</h3>
+                <form id="org-profile-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 16px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Institution Name</label>
+                            <input type="text" class="sandbox-input" value="ABC Institute of Technology" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Issuer Authority ID</label>
+                            <input type="text" class="sandbox-input code-font" value="ISS-8842" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Primary Administrator Email</label>
+                            <input type="email" class="sandbox-input" value="admin@abc-tech.edu" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Public Verification Subdomain</label>
+                            <input type="text" class="sandbox-input code-font" value="https://abc-tech.digitalcert.cloud" required>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-sm">
+                        <i class="fas fa-floppy-disk"></i> Save Profile Settings
+                    </button>
+                </form>
+            </div>
+
+            <!-- Verification Audit Logs Table -->
+            <div id="audit-logs" class="table-card">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px;">
+                    <h3><i class="fas fa-list-check" style="color: var(--status-verified);"></i> Live Cloud Verification Audit Logs</h3>
+                    <span class="detail-label"><i class="fas fa-circle-dot" style="color: var(--status-verified);"></i> Real-time Telemetry Active</span>
+                </div>
+                <div class="table-responsive">
+                    <table class="custom-table">
+                        <thead>
+                            <tr>
+                                <th>Log ID</th>
+                                <th>Certificate ID</th>
+                                <th>Verified By / Requester</th>
+                                <th>Date & Time</th>
+                                <th>IP Address / Cloud Node</th>
+                                <th>Status Result</th>
+                            </tr>
+                        </thead>
+                        <tbody id="verification-logs-table-body">
+                            <!-- Rendered dynamically by auth.js -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/verification.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

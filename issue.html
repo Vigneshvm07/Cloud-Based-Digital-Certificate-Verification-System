@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Issue Certificate | DigitalCert Cloud</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dancing+Script:wght@700&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Inline Failsafe CSS for Guaranteed Local & Offline Rendering -->
+    <style>
+    :root {
+        --bg-primary: #0F172A;
+        --bg-secondary: #1E293B;
+        --bg-tertiary: #334155;
+        --bg-glass: rgba(30, 41, 59, 0.7);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --text-primary: #F8FAFC;
+        --text-secondary: #94A3B8;
+        --text-muted: #64748B;
+        --accent-blue: #0066FF;
+        --accent-cyan: #00F0FF;
+        --accent-purple: #7000FF;
+        --accent-gradient: linear-gradient(135deg, #0066FF 0%, #7000FF 50%, #00F0FF 100%);
+        --card-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        --status-verified: #10B981;
+        --status-pending: #F59E0B;
+        --status-revoked: #EF4444;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+        --shadow-glow: 0 0 25px rgba(0, 102, 255, 0.3);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --radius-full: 9999px;
+    }
+    [data-theme="light"] {
+        --bg-primary: #F8FAFC;
+        --bg-secondary: #FFFFFF;
+        --bg-tertiary: #E2E8F0;
+        --bg-glass: rgba(255, 255, 255, 0.8);
+        --border-color: rgba(0, 0, 0, 0.08);
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #94A3B8;
+        --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--accent-blue); text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 80px 0; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+    .code-font { font-family: 'Fira Code', monospace; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all 0.25s ease; border: 1px solid transparent; text-decoration: none; }
+    .btn-primary { background: var(--accent-gradient); color: #FFFFFF; box-shadow: var(--shadow-glow); }
+    .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-outline { background: transparent; border: 1px solid var(--accent-blue); color: var(--accent-blue); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--bg-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); padding: 16px 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); font-weight: 500; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .verify-hero-box { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+    .sandbox-input, select.sandbox-input, textarea.sandbox-input { width: 100%; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 14px; border-radius: var(--radius-md); font-size: 15px; margin-bottom: 16px; }
+    .detail-label { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .footer { background: #090D16; border-top: 1px solid var(--border-color); padding: 60px 0 30px; color: var(--text-secondary); margin-top: 60px; }
+    .digital-certificate-paper { background: #FFFFFF; color: #0F172A; padding: 40px; border-radius: 12px; text-align: center; }
+    .cert-border-outer { border: 6px double #1E293B; padding: 8px; }
+    .cert-border-inner { border: 2px solid #0066FF; padding: 30px; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-container { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 100%; max-width: 800px; padding: 30px; }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-cloud-bolt"></i>
+                <span>DigitalCert<span style="color: var(--accent-cyan);">.Cloud</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-house"></i> Home</a></li>
+                <li><a href="verify.html"><i class="fas fa-check-double"></i> Verify Certificate</a></li>
+                <li><a href="issue.html" class="active"><i class="fas fa-award"></i> Issue Certificate</a></li>
+                <li><a href="certificates.html"><i class="fas fa-folder-open"></i> Certificates</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme"><i class="fas fa-sun"></i></button>
+                <div id="auth-nav-buttons">
+                    <button class="btn btn-outline btn-sm" onclick="openModal('login-modal')">Login</button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Certificate Issuance Section -->
+    <section class="section-padding">
+        <div class="container" style="max-width: 900px;">
+            <div class="section-header text-center">
+                <h2>Issue New Digital Certificate</h2>
+                <p>Generate a cryptographically signed digital certificate with an assigned QR code and cloud verification record.</p>
+            </div>
+
+            <div class="verify-hero-box">
+                <form id="issue-certificate-form">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Recipient Full Name *</label>
+                            <input type="text" id="issue-recipient-name" class="sandbox-input" placeholder="e.g. Vignesh M" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Recipient Email Address *</label>
+                            <input type="email" id="issue-recipient-email" class="sandbox-input" placeholder="student@example.com" required>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Course / Achievement Title *</label>
+                            <input type="text" id="issue-course-name" class="sandbox-input" placeholder="e.g. Cloud Computing Fundamentals" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Certificate Type</label>
+                            <select id="issue-cert-type" class="sandbox-input">
+                                <option value="Professional Certification">Professional Certification</option>
+                                <option value="Mastery Certificate">Mastery Certificate</option>
+                                <option value="Diploma of Completion">Diploma of Completion</option>
+                                <option value="Technical Badge">Technical Badge</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 16px; margin-bottom: 20px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Issuing Organization *</label>
+                            <input type="text" id="issue-organization" class="sandbox-input" value="ABC Institute of Technology" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Issue Date *</label>
+                            <input type="date" id="issue-date" class="sandbox-input" value="2026-03-20" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Expiry Date</label>
+                            <input type="text" id="issue-expiry-date" class="sandbox-input" placeholder="e.g. 2029-03-20 or Lifetime" value="2029-03-20">
+                        </div>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px;">
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Issuer Authority Name *</label>
+                            <input type="text" id="issue-issuer-name" class="sandbox-input" value="Dr. Aris Thorne" required>
+                        </div>
+                        <div>
+                            <label class="detail-label" style="margin-bottom: 6px;">Issuer ID *</label>
+                            <input type="text" id="issue-issuer-id" class="sandbox-input" value="ISS-8842" required>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label class="detail-label" style="margin-bottom: 6px;">Verified Skills (Comma Separated)</label>
+                        <input type="text" id="issue-skills" class="sandbox-input" placeholder="AWS, Cloud Architecture, Microservices, IAM Security">
+                    </div>
+
+                    <div style="margin-bottom: 20px;">
+                        <label class="detail-label" style="margin-bottom: 6px;">Course / Achievement Description</label>
+                        <textarea id="issue-description" class="sandbox-input" rows="3" placeholder="Demonstrated mastery in cloud computing concepts and distributed system architecture."></textarea>
+                    </div>
+
+                    <div style="margin-bottom: 28px;">
+                        <label class="detail-label" style="margin-bottom: 6px;">Assigned Unique Certificate ID</label>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="text" id="issue-cert-id" class="sandbox-input code-font" value="CERT-2026-001252" style="font-weight: bold; color: var(--accent-cyan);" required>
+                            <button type="button" class="btn btn-secondary" id="auto-gen-id-btn" title="Randomize ID">
+                                <i class="fas fa-arrows-rotate"></i> Auto Generate
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-primary" style="padding: 14px 36px; font-size: 16px;">
+                            <i class="fas fa-cloud-arrow-up"></i> Generate & Issue Digital Certificate
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 DigitalCert Cloud. All rights reserved. Cloud Computing Mini-Project.</p>
+        </div>
+    </footer>
+
+    <!-- Certificate View Modal -->
+    <div class="modal-overlay" id="certificate-view-modal">
+        <div class="modal-container" style="max-width: 850px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-certificate" style="color: var(--accent-cyan);"></i> Digital Certificate Preview</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="certificate-modal-body"></div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/verification.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

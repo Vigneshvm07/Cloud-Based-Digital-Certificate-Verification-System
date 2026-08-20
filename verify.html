@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Certificate | DigitalCert Cloud</title>
+    
+    <!-- Google Fonts & FontAwesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Dancing+Script:wght@700&family=Fira+Code:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Inline Failsafe CSS for Guaranteed Local & Offline Rendering -->
+    <style>
+    :root {
+        --bg-primary: #0F172A;
+        --bg-secondary: #1E293B;
+        --bg-tertiary: #334155;
+        --bg-glass: rgba(30, 41, 59, 0.7);
+        --border-color: rgba(255, 255, 255, 0.1);
+        --text-primary: #F8FAFC;
+        --text-secondary: #94A3B8;
+        --text-muted: #64748B;
+        --accent-blue: #0066FF;
+        --accent-cyan: #00F0FF;
+        --accent-purple: #7000FF;
+        --accent-gradient: linear-gradient(135deg, #0066FF 0%, #7000FF 50%, #00F0FF 100%);
+        --card-gradient: linear-gradient(145deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.9) 100%);
+        --status-verified: #10B981;
+        --status-pending: #F59E0B;
+        --status-revoked: #EF4444;
+        --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.2);
+        --shadow-md: 0 8px 16px rgba(0, 0, 0, 0.3);
+        --shadow-lg: 0 16px 32px rgba(0, 0, 0, 0.4);
+        --shadow-glow: 0 0 25px rgba(0, 102, 255, 0.3);
+        --radius-sm: 6px;
+        --radius-md: 12px;
+        --radius-lg: 20px;
+        --radius-full: 9999px;
+    }
+    [data-theme="light"] {
+        --bg-primary: #F8FAFC;
+        --bg-secondary: #FFFFFF;
+        --bg-tertiary: #E2E8F0;
+        --bg-glass: rgba(255, 255, 255, 0.8);
+        --border-color: rgba(0, 0, 0, 0.08);
+        --text-primary: #0F172A;
+        --text-secondary: #475569;
+        --text-muted: #94A3B8;
+        --card-gradient: linear-gradient(145deg, #FFFFFF 0%, #F1F5F9 100%);
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, sans-serif; }
+    body { background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; overflow-x: hidden; }
+    a { color: var(--accent-blue); text-decoration: none; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+    .section-padding { padding: 80px 0; }
+    .text-center { text-align: center; }
+    .text-muted { color: var(--text-muted); }
+    .code-font { font-family: 'Fira Code', monospace; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; font-size: 15px; font-weight: 600; border-radius: var(--radius-md); cursor: pointer; transition: all 0.25s ease; border: 1px solid transparent; text-decoration: none; }
+    .btn-primary { background: var(--accent-gradient); color: #FFFFFF; box-shadow: var(--shadow-glow); }
+    .btn-secondary { background: var(--bg-tertiary); color: var(--text-primary); border-color: var(--border-color); }
+    .btn-outline { background: transparent; border: 1px solid var(--accent-blue); color: var(--accent-blue); }
+    .btn-sm { padding: 6px 12px; font-size: 13px; border-radius: var(--radius-sm); }
+    .navbar { position: sticky; top: 0; z-index: 1000; background: var(--bg-glass); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border-color); padding: 16px 0; }
+    .nav-container { display: flex; align-items: center; justify-content: space-between; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; font-size: 20px; font-weight: 800; color: var(--text-primary); }
+    .nav-links { display: flex; align-items: center; gap: 24px; list-style: none; }
+    .nav-links a { color: var(--text-secondary); font-weight: 500; font-size: 15px; }
+    .nav-links a.active, .nav-links a:hover { color: var(--accent-cyan); }
+    .nav-actions { display: flex; align-items: center; gap: 12px; }
+    .theme-toggle { background: var(--bg-tertiary); color: var(--text-primary); border: 1px solid var(--border-color); width: 40px; height: 40px; border-radius: var(--radius-full); display: flex; align-items: center; justify-content: center; cursor: pointer; }
+    .section-header { margin-bottom: 48px; }
+    .section-header h2 { font-size: 36px; font-weight: 800; margin-bottom: 12px; }
+    .section-header p { color: var(--text-secondary); font-size: 16px; max-width: 650px; margin: 0 auto; }
+    .verify-hero-box { background: var(--card-gradient); border: 1px solid var(--border-color); border-radius: var(--radius-lg); padding: 40px; box-shadow: var(--shadow-lg); }
+    .verify-input-group { display: flex; gap: 12px; margin-bottom: 20px; }
+    .verify-input-group input { flex: 1; background: var(--bg-primary); border: 1px solid var(--border-color); color: var(--text-primary); padding: 16px 20px; font-size: 16px; border-radius: var(--radius-md); }
+    .sample-pills { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .sample-id-btn { background: var(--bg-tertiary); color: var(--text-secondary); border: none; padding: 4px 12px; border-radius: var(--radius-full); font-size: 13px; cursor: pointer; }
+    .sample-id-btn:hover { background: var(--accent-blue); color: #FFFFFF; }
+    .result-card { background: var(--card-gradient); border-radius: var(--radius-lg); padding: 36px; box-shadow: var(--shadow-lg); border: 1px solid var(--border-color); }
+    .verified-card { border-top: 5px solid var(--status-verified); }
+    .revoked-card { border-top: 5px solid var(--status-revoked); }
+    .notfound-card { border-top: 5px solid var(--text-muted); }
+    .result-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--border-color); }
+    .result-status-badge { padding: 8px 16px; border-radius: var(--radius-full); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 8px; }
+    .badge-verified { background: rgba(16, 185, 129, 0.2); color: var(--status-verified); }
+    .badge-revoked { background: rgba(239, 68, 68, 0.2); color: var(--status-revoked); }
+    .badge-notfound { background: rgba(148, 163, 184, 0.2); color: var(--text-secondary); }
+    .cert-display-header { display: flex; justify-content: space-between; gap: 24px; margin-bottom: 30px; }
+    .cert-grid-details { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-bottom: 28px; }
+    .detail-item { background: rgba(0, 0, 0, 0.15); border: 1px solid var(--border-color); padding: 14px 18px; border-radius: var(--radius-md); }
+    .detail-label { display: block; font-size: 12px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.5px; }
+    .detail-value { font-size: 15px; font-weight: 600; }
+    .hash-verification-box { background: rgba(0, 102, 255, 0.08); border: 1px solid rgba(0, 102, 255, 0.2); border-radius: var(--radius-md); padding: 18px; margin-top: 20px; }
+    .hash-value { color: var(--accent-cyan); font-size: 13px; word-break: break-all; }
+    .result-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px; }
+    .digital-certificate-paper { background: #FFFFFF; color: #0F172A; padding: 40px; border-radius: 12px; text-align: center; }
+    .cert-border-outer { border: 6px double #1E293B; padding: 8px; }
+    .cert-border-inner { border: 2px solid #0066FF; padding: 30px; }
+    .modal-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(8px); z-index: 2000; display: none; align-items: center; justify-content: center; padding: 20px; }
+    .modal-overlay.active { display: flex; }
+    .modal-container { background: var(--bg-secondary); border: 1px solid var(--border-color); border-radius: var(--radius-lg); width: 100%; max-width: 800px; padding: 30px; }
+    .footer { background: #090D16; border-top: 1px solid var(--border-color); padding: 60px 0 30px; color: var(--text-secondary); margin-top: 60px; }
+    @media (max-width: 768px) { .cert-display-header, .cert-grid-details { grid-template-columns: 1fr; } .nav-links { display: none; } }
+    </style>
+</head>
+<body>
+
+    <!-- Sticky Navigation Bar -->
+    <nav class="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="nav-logo">
+                <i class="fas fa-cloud-bolt"></i>
+                <span>DigitalCert<span style="color: var(--accent-cyan);">.Cloud</span></span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="index.html"><i class="fas fa-house"></i> Home</a></li>
+                <li><a href="verify.html" class="active"><i class="fas fa-check-double"></i> Verify Certificate</a></li>
+                <li><a href="issue.html"><i class="fas fa-award"></i> Issue Certificate</a></li>
+                <li><a href="certificates.html"><i class="fas fa-folder-open"></i> Certificates</a></li>
+                <li><a href="dashboard.html"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="theme-toggle" title="Toggle Theme">
+                    <i class="fas fa-sun"></i>
+                </button>
+                <div id="auth-nav-buttons">
+                    <button class="btn btn-outline btn-sm" onclick="openModal('login-modal')">Login</button>
+                </div>
+                <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Verification Section -->
+    <section class="section-padding">
+        <div class="container">
+            <div class="section-header text-center">
+                <h2>Instant Cloud Verification</h2>
+                <p>Validate the authenticity of any digital certificate using its unique Certificate ID or QR code.</p>
+            </div>
+
+            <!-- Verification Search Hero Box -->
+            <div class="verify-hero-box" style="max-width: 800px; margin: 0 auto 40px;">
+                <form id="verify-form">
+                    <label class="detail-label" style="font-size: 14px; margin-bottom: 8px;">Enter Certificate ID to Search Database</label>
+                    <div class="verify-input-group">
+                        <input type="text" id="cert-id-input" placeholder="e.g. CERT-2026-001245" autocomplete="off" required>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-magnifying-glass"></i> Verify Certificate
+                        </button>
+                    </div>
+                </form>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: 16px;">
+                    <div class="sample-pills">
+                        <span style="font-size: 12px; color: var(--text-muted);">Try Sample IDs:</span>
+                        <button class="sample-id-btn" data-id="CERT-2026-001245">CERT-2026-001245 (Verified)</button>
+                        <button class="sample-id-btn" data-id="CERT-2026-009999">CERT-2026-009999 (Revoked)</button>
+                        <button class="sample-id-btn" data-id="CERT-9999-FAKE">CERT-9999-FAKE (Not Found)</button>
+                    </div>
+
+                    <div style="display: flex; gap: 10px;">
+                        <button class="btn btn-secondary btn-sm" id="start-qr-scan-btn">
+                            <i class="fas fa-camera"></i> Scan QR Code
+                        </button>
+                        <label class="btn btn-outline btn-sm" style="cursor: pointer;">
+                            <i class="fas fa-upload"></i> Upload QR Image
+                            <input type="file" id="qr-file-input" accept="image/*" style="display: none;">
+                        </label>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Loading Spinner -->
+            <div id="verification-loading" class="text-center" style="display: none; padding: 40px 0;">
+                <i class="fas fa-cloud-arrow-down fa-spin fa-3x" style="color: var(--accent-cyan); margin-bottom: 16px;"></i>
+                <h4>Querying Cloud Database Nodes...</h4>
+                <p class="text-muted" style="font-size: 14px;">Computing SHA-256 integrity hash verification proof...</p>
+            </div>
+
+            <!-- Dynamic Verification Result Container -->
+            <div id="verification-result-container" style="max-width: 850px; margin: 0 auto;">
+                <!-- Result Cards (Verified, Revoked, Not Found) render here dynamically -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container text-center">
+            <p>&copy; 2026 DigitalCert Cloud. All rights reserved. Cloud Computing Mini-Project.</p>
+        </div>
+    </footer>
+
+    <!-- QR Camera Scanner Modal -->
+    <div class="modal-overlay" id="qr-scanner-modal">
+        <div class="modal-container" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-qrcode" style="color: var(--accent-cyan);"></i> Live Camera QR Scanner</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="qr-camera-stream">
+                <!-- Camera stream simulation -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Certificate View Modal -->
+    <div class="modal-overlay" id="certificate-view-modal">
+        <div class="modal-container" style="max-width: 850px;">
+            <div class="modal-header">
+                <h3><i class="fas fa-certificate" style="color: var(--accent-cyan);"></i> Digital Certificate Preview</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div id="certificate-modal-body">
+                <!-- Dynamic Certificate Paper -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JS Scripts -->
+    <script src="js/storage.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/verification.js"></script>
+    <script src="js/certificates.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>
